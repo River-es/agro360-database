@@ -1,0 +1,891 @@
+{
+  "modelName": "Agro360_MongoDB",
+  "collections": [
+    {
+      "collectionName": "parcelas_resumen",
+      "type": "object",
+      "properties": [
+        {
+          "code": "",
+          "name": "_id",
+          "isActivated": true,
+          "type": "objectId",
+          "primaryKey": true,
+          "GUID": "651ec908-6fac-4606-b813-c2b2310554dc",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "parcela_id",
+          "isActivated": true,
+          "type": "numeric",
+          "mode": "integer32",
+          "minimum": 1,
+          "primaryKey": false,
+          "GUID": "121062f3-c038-4b95-a87d-420eb3e7149b",
+          "required": true,
+          "sample": 4
+        },
+        {
+          "code": "",
+          "name": "organizacion_id",
+          "isActivated": true,
+          "type": "numeric",
+          "mode": "integer32",
+          "minimum": 1,
+          "primaryKey": false,
+          "GUID": "efa23e47-97c7-4134-8181-87c145309f44",
+          "required": true,
+          "sample": 2
+        },
+        {
+          "code": "",
+          "name": "codigo",
+          "isActivated": true,
+          "type": "string",
+          "minLength": 1,
+          "primaryKey": false,
+          "GUID": "ef308eb3-f774-4702-9b1e-c4abb315b2d0",
+          "required": true,
+          "sample": "P-004"
+        },
+        {
+          "code": "",
+          "name": "nombre",
+          "isActivated": true,
+          "type": "string",
+          "primaryKey": false,
+          "GUID": "18b9a0eb-5584-4905-9137-13ce8445c828",
+          "required": true,
+          "sample": "Fundo Esperanza"
+        },
+        {
+          "code": "",
+          "name": "sector",
+          "isActivated": true,
+          "type": "string",
+          "primaryKey": false,
+          "GUID": "bc15ead8-1968-4488-823b-7e19aa440efb",
+          "required": true,
+          "sample": "Sector Bajo Mayo"
+        },
+        {
+          "code": "",
+          "name": "cultivo_actual",
+          "isActivated": true,
+          "type": "string",
+          "minLength": 1,
+          "primaryKey": false,
+          "GUID": "c24c17ed-5b2a-4e96-afba-53622a511614",
+          "required": true,
+          "sample": "Cacao"
+        },
+        {
+          "code": "",
+          "name": "area_hectareas",
+          "isActivated": true,
+          "type": "numeric",
+          "minimum": 0,
+          "exclusiveMinimum": true,
+          "primaryKey": false,
+          "GUID": "ba3cb7a1-1c0a-494e-a286-8b965d24c68a",
+          "required": true,
+          "mode": "double",
+          "sample": 4.5
+        },
+        {
+          "code": "",
+          "name": "ubicacion",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "latitud",
+              "isActivated": true,
+              "type": "numeric",
+              "minimum": -90,
+              "maximum": 90,
+              "primaryKey": false,
+              "GUID": "968e76a8-12b9-4b53-bb77-5705e5373112",
+              "required": true,
+              "mode": "double",
+              "sample": -7.17825
+            },
+            {
+              "code": "",
+              "name": "longitud",
+              "isActivated": true,
+              "type": "numeric",
+              "minimum": -180,
+              "maximum": 180,
+              "primaryKey": false,
+              "GUID": "b67a9145-3078-4fee-bf9f-a492972d171e",
+              "required": true,
+              "mode": "double",
+              "sample": -76.72791
+            }
+          ],
+          "additionalProperties": true,
+          "primaryKey": false,
+          "GUID": "62f8a374-a39b-4ea9-95c8-832f785b52f5",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "ultimas_visitas",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "visita_id",
+                  "isActivated": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "GUID": "ba5b2ae6-7e21-4fd1-a51f-fcff7879b92f",
+                  "required": true,
+                  "sample": "11111111-1111-1111-1111-111111111102"
+                },
+                {
+                  "code": "",
+                  "name": "fecha_hora",
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "GUID": "788c8721-9b69-4a84-b9bf-72c1003c2b87",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "estado_cultivo",
+                  "isActivated": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "GUID": "7dfe77a6-0db3-49d3-adc0-30a84e165b1e",
+                  "required": true,
+                  "sample": "En recuperacion"
+                },
+                {
+                  "code": "",
+                  "name": "total_incidencias",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "mode": "integer32",
+                  "minimum": 0,
+                  "primaryKey": false,
+                  "GUID": "bcd07e98-41a0-43d5-8853-2edc1b233549",
+                  "required": true,
+                  "sample": 1
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "424cf285-7195-4faa-9acc-3b50bda74afc",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "maxItems": 5,
+          "primaryKey": false,
+          "GUID": "110cfa6e-1d2c-4a90-b362-36369c1f2134",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "ultima_prediccion",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "fecha_calculo",
+              "isActivated": true,
+              "type": "date",
+              "primaryKey": false,
+              "GUID": "6db909b4-4a7b-4fdc-b282-a09fef9dd4c9",
+              "required": true
+            },
+            {
+              "code": "",
+              "name": "nivel_riesgo",
+              "isActivated": true,
+              "type": "string",
+              "enum": [
+                "bajo",
+                "medio",
+                "alto"
+              ],
+              "primaryKey": false,
+              "GUID": "0af39ccf-248f-4daa-8fe2-116ed07586d2",
+              "required": true,
+              "sample": "alto"
+            },
+            {
+              "code": "",
+              "name": "probabilidad",
+              "isActivated": true,
+              "type": "numeric",
+              "minimum": 0,
+              "maximum": 1,
+              "primaryKey": false,
+              "GUID": "16b568d8-3512-4ecb-a998-050092502448",
+              "required": true,
+              "mode": "double",
+              "sample": 0.87
+            },
+            {
+              "code": "",
+              "name": "plaga_principal",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "800e18f0-0e56-44c3-be76-d1ff77dd412f",
+              "required": true,
+              "sample": "Mazorca negra"
+            }
+          ],
+          "additionalProperties": true,
+          "primaryKey": false,
+          "GUID": "e3faa8a3-11fa-4451-a495-715101d1091c",
+          "required": true
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "GUID": "e7297365-5572-44bb-8670-717aedcf44f2",
+        "properties": []
+      },
+      "isActivated": true,
+      "additionalProperties": true,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "collectionUsers": [],
+      "indexes": [
+        {
+          "key": [
+            {
+              "keyId": "651ec908-6fac-4606-b813-c2b2310554dc",
+              "type": "ascending"
+            }
+          ],
+          "name": "_id_",
+          "GUID": "03c9d2ef-ea48-4f7a-b7c1-96ca7b4f6a17"
+        },
+        {
+          "key": [
+            {
+              "keyId": "efa23e47-97c7-4134-8181-87c145309f44",
+              "type": "ascending"
+            },
+            {
+              "keyId": "0af39ccf-248f-4daa-8fe2-116ed07586d2",
+              "type": "ascending"
+            }
+          ],
+          "name": "organizacion_id_1_ultima_prediccion.nivel_riesgo_1",
+          "GUID": "75c16808-5d96-48a1-a02f-0a3e9088b5df"
+        }
+      ],
+      "collation": {},
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "1df35925-bb85-4c4f-9663-146cf81f1f33",
+      "bucketId": "c3c61a22-4766-4463-be0a-7482aac3ce90"
+    },
+    {
+      "collectionName": "registros_offline",
+      "type": "object",
+      "properties": [
+        {
+          "code": "",
+          "name": "_id",
+          "isActivated": true,
+          "type": "objectId",
+          "primaryKey": true,
+          "GUID": "11e3155c-baf6-42ce-a806-5f2cd74c1215",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "visita_id",
+          "isActivated": true,
+          "type": "string",
+          "minLength": 1,
+          "primaryKey": false,
+          "GUID": "db3ae48e-9f50-4198-9418-63279cf8958e",
+          "required": true,
+          "sample": "11111111-1111-1111-1111-111111111106"
+        },
+        {
+          "code": "",
+          "name": "organizacion_id",
+          "isActivated": true,
+          "type": "numeric",
+          "mode": "integer32",
+          "minimum": 1,
+          "primaryKey": false,
+          "GUID": "a4b677d9-e33f-491d-a8d3-98df70185638",
+          "required": true,
+          "sample": 2
+        },
+        {
+          "code": "",
+          "name": "parcela_id",
+          "isActivated": true,
+          "type": "numeric",
+          "mode": "integer32",
+          "minimum": 1,
+          "primaryKey": false,
+          "GUID": "43b15b70-b4cf-41ee-9075-922bc415182d",
+          "required": true,
+          "sample": 4
+        },
+        {
+          "code": "",
+          "name": "usuario_id",
+          "isActivated": true,
+          "type": "numeric",
+          "mode": "integer32",
+          "minimum": 1,
+          "primaryKey": false,
+          "GUID": "6e803a7d-c1e3-4fb5-9897-8cba87e51b29",
+          "required": true,
+          "sample": 5
+        },
+        {
+          "code": "",
+          "name": "fecha_hora",
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "GUID": "86f755ab-685b-48ec-989e-235d47573812",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "estado_cultivo",
+          "isActivated": true,
+          "type": "string",
+          "minLength": 1,
+          "primaryKey": false,
+          "GUID": "c44fb9a8-0428-4a1b-8a0f-25038ea624f9",
+          "required": true,
+          "sample": "Estable"
+        },
+        {
+          "code": "",
+          "name": "observaciones",
+          "isActivated": true,
+          "type": "string",
+          "primaryKey": false,
+          "GUID": "b353e117-f2c4-433c-b281-bfb8be56809d",
+          "required": true,
+          "sample": "Verificacion de recomendaciones y control de sombra."
+        },
+        {
+          "code": "",
+          "name": "ubicacion",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "latitud",
+              "isActivated": true,
+              "type": "numeric",
+              "minimum": -90,
+              "maximum": 90,
+              "primaryKey": false,
+              "GUID": "ec89ae0a-0731-4c91-8049-a9cdd1e4ad52",
+              "required": true,
+              "mode": "double",
+              "sample": -7.17826
+            },
+            {
+              "code": "",
+              "name": "longitud",
+              "isActivated": true,
+              "type": "numeric",
+              "minimum": -180,
+              "maximum": 180,
+              "primaryKey": false,
+              "GUID": "f0120d08-ccd5-4032-874d-7227a916bf81",
+              "required": true,
+              "mode": "double",
+              "sample": -76.72792
+            }
+          ],
+          "additionalProperties": true,
+          "primaryKey": false,
+          "GUID": "23780400-7fae-47bf-9745-42ccb4f8e515",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "estado_sincronizacion",
+          "isActivated": true,
+          "type": "string",
+          "enum": [
+            "pendiente",
+            "sincronizado",
+            "error"
+          ],
+          "primaryKey": false,
+          "GUID": "d277c537-7667-4bfb-b02e-9d3e861690c6",
+          "required": true,
+          "sample": "pendiente"
+        },
+        {
+          "code": "",
+          "name": "incidencias",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "plaga_id",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "mode": "integer32",
+                  "minimum": 1,
+                  "primaryKey": false,
+                  "GUID": "aa5ced72-4fe6-4fd4-ac19-b9a4fe415ab1",
+                  "required": true,
+                  "sample": 1
+                },
+                {
+                  "code": "",
+                  "name": "nombre_comun",
+                  "isActivated": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "GUID": "57102147-f8ac-4886-975a-d2041f70a2de",
+                  "required": true,
+                  "sample": "Moniliasis del cacao"
+                },
+                {
+                  "code": "",
+                  "name": "porcentaje_incidencia",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "primaryKey": false,
+                  "GUID": "70918e8a-66bf-4bc9-92e0-593e79b0ef1e",
+                  "required": true,
+                  "mode": "double",
+                  "sample": 24.5
+                },
+                {
+                  "code": "",
+                  "name": "severidad",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "mode": "integer32",
+                  "minimum": 1,
+                  "maximum": 5,
+                  "primaryKey": false,
+                  "GUID": "ef29dbd8-1277-4dc3-bce3-81781bbc19d2",
+                  "required": true,
+                  "sample": 4
+                },
+                {
+                  "code": "",
+                  "name": "observaciones",
+                  "isActivated": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "GUID": "fe5cf43d-ebfe-471e-820a-260b8c143853",
+                  "required": true,
+                  "sample": "Foco concentrado en borde sur."
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "fa5363ad-66d8-4154-80f6-ed67cd57b7ce",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "primaryKey": false,
+          "GUID": "178613f7-08af-491b-bf72-2c8a127d69eb",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "evidencias_foto",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "ubicacion_archivo",
+                  "isActivated": true,
+                  "type": "string",
+                  "minLength": 1,
+                  "primaryKey": false,
+                  "GUID": "a31b2cdb-402c-40b6-a275-1b9219444ee8",
+                  "required": true,
+                  "sample": "s3://agro360-media/org1/p001/v1_monilia_01.jpg"
+                },
+                {
+                  "code": "",
+                  "name": "fecha_captura",
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "GUID": "5930ba49-bebf-48d4-8b4e-2c2447f68a88",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "latitud",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "minimum": -90,
+                  "maximum": 90,
+                  "primaryKey": false,
+                  "GUID": "05961dd2-db96-47ee-babf-7afc7bb66078",
+                  "required": true,
+                  "mode": "double",
+                  "sample": -7.17826
+                },
+                {
+                  "code": "",
+                  "name": "longitud",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "minimum": -180,
+                  "maximum": 180,
+                  "primaryKey": false,
+                  "GUID": "58d7b8e6-7530-4dde-83ec-8c9623879620",
+                  "required": true,
+                  "mode": "double",
+                  "sample": -76.72792
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "ced4e73b-9e18-4bba-9e03-6e2bc2e6b8de",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "primaryKey": false,
+          "GUID": "02c042d6-d584-4df0-bc63-f8283df77b7f",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "recomendaciones",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "descripcion",
+                  "isActivated": true,
+                  "type": "string",
+                  "minLength": 1,
+                  "primaryKey": false,
+                  "GUID": "6b9a4132-eea6-47bd-9326-b91203550dbe",
+                  "required": true,
+                  "sample": "Ejecutar remocion semanal de mazorcas enfermas y poda."
+                },
+                {
+                  "code": "",
+                  "name": "fecha_limite",
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "GUID": "37260be3-bf88-4cd6-b0b9-675b107103cd",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "estado",
+                  "isActivated": true,
+                  "type": "string",
+                  "enum": [
+                    "pendiente",
+                    "cumplida",
+                    "no_cumplida"
+                  ],
+                  "primaryKey": false,
+                  "GUID": "91d28436-9612-4e82-8441-8a3a98029400",
+                  "required": true,
+                  "sample": "cumplida"
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "c2862aad-43a8-460a-a081-77242e7d4c56",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "primaryKey": false,
+          "GUID": "f3585a09-b09a-40b2-bd4a-55e9990a1ad3",
+          "required": true
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "GUID": "fb112b78-767f-4e39-8985-0c220574f0eb",
+        "properties": []
+      },
+      "isActivated": true,
+      "additionalProperties": true,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "collectionUsers": [],
+      "indexes": [
+        {
+          "key": [
+            {
+              "keyId": "11e3155c-baf6-42ce-a806-5f2cd74c1215",
+              "type": "ascending"
+            }
+          ],
+          "name": "_id_",
+          "GUID": "3666bde1-5082-4c21-9864-a33ef7d88aeb"
+        },
+        {
+          "key": [
+            {
+              "keyId": "a4b677d9-e33f-491d-a8d3-98df70185638",
+              "type": "ascending"
+            },
+            {
+              "keyId": "d277c537-7667-4bfb-b02e-9d3e861690c6",
+              "type": "ascending"
+            }
+          ],
+          "name": "organizacion_id_1_estado_sincronizacion_1",
+          "GUID": "321972f9-506a-486b-9694-7ed6e570f60f"
+        },
+        {
+          "key": [
+            {
+              "keyId": "43b15b70-b4cf-41ee-9075-922bc415182d",
+              "type": "ascending"
+            },
+            {
+              "keyId": "86f755ab-685b-48ec-989e-235d47573812",
+              "type": "descending"
+            }
+          ],
+          "name": "parcela_id_1_fecha_hora_-1",
+          "GUID": "164f3f13-f9a8-48fe-9d3f-4e8ba72b75ea"
+        }
+      ],
+      "collation": {},
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "876427bf-4255-4fcf-8614-6fc6ec0bd097",
+      "bucketId": "c3c61a22-4766-4463-be0a-7482aac3ce90"
+    }
+  ],
+  "buckets": [
+    {
+      "name": "agro360_nosql",
+      "type": "bucket",
+      "collectionIds": [
+        "1df35925-bb85-4c4f-9663-146cf81f1f33",
+        "876427bf-4255-4fcf-8614-6fc6ec0bd097"
+      ],
+      "backgroundColor": {
+        "r": 129,
+        "g": 212,
+        "b": 250,
+        "a": 1
+      },
+      "show": true,
+      "isActivated": true,
+      "GUID": "c3c61a22-4766-4463-be0a-7482aac3ce90"
+    }
+  ],
+  "views": [],
+  "relationships": [],
+  "users": [],
+  "diagramViews": [],
+  "idToNameHashTable": {
+    "c3c61a22-4766-4463-be0a-7482aac3ce90": "agro360_nosql",
+    "651ec908-6fac-4606-b813-c2b2310554dc": "_id",
+    "121062f3-c038-4b95-a87d-420eb3e7149b": "parcela_id",
+    "efa23e47-97c7-4134-8181-87c145309f44": "organizacion_id",
+    "ef308eb3-f774-4702-9b1e-c4abb315b2d0": "codigo",
+    "18b9a0eb-5584-4905-9137-13ce8445c828": "nombre",
+    "bc15ead8-1968-4488-823b-7e19aa440efb": "sector",
+    "c24c17ed-5b2a-4e96-afba-53622a511614": "cultivo_actual",
+    "ba3cb7a1-1c0a-494e-a286-8b965d24c68a": "area_hectareas",
+    "62f8a374-a39b-4ea9-95c8-832f785b52f5": "ubicacion",
+    "968e76a8-12b9-4b53-bb77-5705e5373112": "latitud",
+    "b67a9145-3078-4fee-bf9f-a492972d171e": "longitud",
+    "110cfa6e-1d2c-4a90-b362-36369c1f2134": "ultimas_visitas",
+    "ba5b2ae6-7e21-4fd1-a51f-fcff7879b92f": "visita_id",
+    "788c8721-9b69-4a84-b9bf-72c1003c2b87": "fecha_hora",
+    "7dfe77a6-0db3-49d3-adc0-30a84e165b1e": "estado_cultivo",
+    "bcd07e98-41a0-43d5-8853-2edc1b233549": "total_incidencias",
+    "e3faa8a3-11fa-4451-a495-715101d1091c": "ultima_prediccion",
+    "6db909b4-4a7b-4fdc-b282-a09fef9dd4c9": "fecha_calculo",
+    "0af39ccf-248f-4daa-8fe2-116ed07586d2": "nivel_riesgo",
+    "16b568d8-3512-4ecb-a998-050092502448": "probabilidad",
+    "800e18f0-0e56-44c3-be76-d1ff77dd412f": "plaga_principal",
+    "1df35925-bb85-4c4f-9663-146cf81f1f33": "parcelas_resumen",
+    "11e3155c-baf6-42ce-a806-5f2cd74c1215": "_id",
+    "db3ae48e-9f50-4198-9418-63279cf8958e": "visita_id",
+    "a4b677d9-e33f-491d-a8d3-98df70185638": "organizacion_id",
+    "43b15b70-b4cf-41ee-9075-922bc415182d": "parcela_id",
+    "6e803a7d-c1e3-4fb5-9897-8cba87e51b29": "usuario_id",
+    "86f755ab-685b-48ec-989e-235d47573812": "fecha_hora",
+    "c44fb9a8-0428-4a1b-8a0f-25038ea624f9": "estado_cultivo",
+    "b353e117-f2c4-433c-b281-bfb8be56809d": "observaciones",
+    "23780400-7fae-47bf-9745-42ccb4f8e515": "ubicacion",
+    "ec89ae0a-0731-4c91-8049-a9cdd1e4ad52": "latitud",
+    "f0120d08-ccd5-4032-874d-7227a916bf81": "longitud",
+    "d277c537-7667-4bfb-b02e-9d3e861690c6": "estado_sincronizacion",
+    "178613f7-08af-491b-bf72-2c8a127d69eb": "incidencias",
+    "aa5ced72-4fe6-4fd4-ac19-b9a4fe415ab1": "plaga_id",
+    "57102147-f8ac-4886-975a-d2041f70a2de": "nombre_comun",
+    "70918e8a-66bf-4bc9-92e0-593e79b0ef1e": "porcentaje_incidencia",
+    "ef29dbd8-1277-4dc3-bce3-81781bbc19d2": "severidad",
+    "fe5cf43d-ebfe-471e-820a-260b8c143853": "observaciones",
+    "02c042d6-d584-4df0-bc63-f8283df77b7f": "evidencias_foto",
+    "a31b2cdb-402c-40b6-a275-1b9219444ee8": "ubicacion_archivo",
+    "5930ba49-bebf-48d4-8b4e-2c2447f68a88": "fecha_captura",
+    "05961dd2-db96-47ee-babf-7afc7bb66078": "latitud",
+    "58d7b8e6-7530-4dde-83ec-8c9623879620": "longitud",
+    "f3585a09-b09a-40b2-bd4a-55e9990a1ad3": "recomendaciones",
+    "6b9a4132-eea6-47bd-9326-b91203550dbe": "descripcion",
+    "37260be3-bf88-4cd6-b0b9-675b107103cd": "fecha_limite",
+    "91d28436-9612-4e82-8441-8a3a98029400": "estado",
+    "876427bf-4255-4fcf-8614-6fc6ec0bd097": "registros_offline"
+  },
+  "definitions": {
+    "type": "definitions",
+    "properties": [],
+    "GUID": "27708fac-b4b2-4447-9650-669cb8f5c30c"
+  },
+  "polyglotDefinitions": {
+    "type": "polyglotDefinitions",
+    "properties": [],
+    "GUID": "4187742b-84d7-4c0e-912c-d949d65c522c"
+  },
+  "externalDefinitions": {
+    "type": "externalDefinitions",
+    "properties": [],
+    "GUID": "b5399161-3ac8-4b34-9115-e3c9bb49202c"
+  },
+  "sources": [],
+  "decorativeSymbols": [],
+  "businessGlossaries": [],
+  "businessGlossaryTerms": [],
+  "dbVersion": "v8.x",
+  "dbVendor": "MongoDB",
+  "appTarget": "MONGODB",
+  "creationTS": "2026-11-26T01:49:23.418Z",
+  "GUID": "2b7e7673-cb43-4533-b6b8-c00823e1ac0b",
+  "isLineageEnabled": false,
+  "hackoladeMeta": {
+    "validationErrors": {
+      "modelName": false
+    }
+  },
+  "lastModifTS": "2026-11-26T07:00:28.498Z",
+  "persistenceSchemaVersion": "9",
+  "isCreatedByPlugin": true,
+  "pluginInformation": {
+    "pluginEngineVersion": "1.0.0"
+  },
+  "applicationInformation": {
+    "version": "9.0.1"
+  },
+  "settings": {
+    "centralPane": {
+      "dbLevel": {
+        "erd": [
+          {
+            "GUID": "1df35925-bb85-4c4f-9663-146cf81f1f33",
+            "x": 1048.7601809954758,
+            "y": 1244.9728506787314,
+            "width": 334,
+            "height": 433,
+            "color": {}
+          },
+          {
+            "GUID": "876427bf-4255-4fcf-8614-6fc6ec0bd097",
+            "x": 1450.6651583710416,
+            "y": 1240.6470588235306,
+            "width": 363,
+            "height": 577,
+            "color": {}
+          }
+        ],
+        "erdDefinitions": {
+          "erd": [],
+          "rootPath": [],
+          "entities": [],
+          "decorativeSymbols": []
+        },
+        "buckets": [
+          {
+            "x": 984.7601809954758,
+            "y": 1176.6470588235306,
+            "GUID": "c3c61a22-4766-4463-be0a-7482aac3ce90"
+          }
+        ],
+        "collapsedNodes": [],
+        "activeRelationship": "",
+        "activeRelationshipFields": {
+          "childField": [],
+          "parentField": []
+        },
+        "selectedCollections": [],
+        "displayColorPicker": false,
+        "graphView": {
+          "erd": [],
+          "buckets": [],
+          "decorativeSymbols": [],
+          "forceLayout": true,
+          "defaultLinkLength": 300
+        },
+        "diagramViews": [],
+        "decorativeSymbols": [],
+        "nestedCollectionsLayout": "horizontal",
+        "options": [],
+        "relationshipUpdateDisabled": false,
+        "displayOptions": {}
+      },
+      "collectionLevel": {},
+      "changed": false
+    },
+    "dtDiagram": {
+      "collapsedNodes": [],
+      "shouldDistributeCollections": false
+    }
+  }
+}
